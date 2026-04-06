@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - FoodExpress</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🍔 FoodExpress</a>
+            <div class="nav-links">
+                <a href="/menu">Menu</a>
+                <a href="/cart">Cart 🛒 <span id="cartCount" class="cart-badge">0</span></a>
+                <a href="/orders">My Orders</a>
+                <div id="authLinks">
+                    <a href="/login">Login</a>
+                    <a href="/register">Register</a>
+                    <a href="#" id="logoutLink" style="display:none;">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="menu-header">
+            <h1>Our Menu</h1>
+            <p>Choose from our delicious selection of food items</p>
+        </div>
+        
+        <div id="menuContainer">
+            <div class="loading">Loading menu...</div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress - Order Food Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🍔 FoodExpress</a>
+            <div class="nav-links">
+                <a href="/menu">Menu</a>
+                <a href="/cart" id="cartLink">Cart 🛒 <span id="cartCount" class="cart-badge">0</span></a>
+                <a href="/orders" id="ordersLink">My Orders</a>
+                <div id="authLinks">
+                    <a href="/login" id="loginLink">Login</a>
+                    <a href="/register" id="registerLink">Register</a>
+                    <a href="#" id="logoutLink" style="display:none;">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>Delicious Food Delivered To Your Doorstep</h1>
+            <p>Order from the best restaurants in town</p>
+            <a href="/menu" class="btn btn-primary">Order Now</a>
+        </section>
+
+        <section class="features">
+            <div class="feature">
+                <div class="feature-icon">🚚</div>
+                <h3>Fast Delivery</h3>
+                <p>Get your food within 30 minutes</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🍕</div>
+                <h3>Quality Food</h3>
+                <p>Prepared with fresh ingredients</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Competitive prices & offers</p>
+            </div>
+        </section>
+        
+        <section class="popular-items">
+            <h2>Popular Items</h2>
+            <div class="menu-grid" id="popularItems">
+                <div class="loading">Loading popular items...</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
