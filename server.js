@@ -1,7 +1,4 @@
 const express = require('express');
-const mysql = require('mysql2');
-const bcrypt = require('bcrypt');
-const jwt = require('jsonwebtoken');
 const cors = require('cors');
 const dotenv = require('dotenv');
 const path = require('path');
@@ -15,46 +12,38 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static('public'));
 
-// Database connection
-const db = mysql.createConnection({
-    host: process.env.DB_HOST || 'localhost',
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'food_ordering_system'
+// ✅ FIX: सही static path
+app.use(express.static(path.join(__dirname, 'public')));
+
+// ❌ DB हटाया गया (temporary)
+
+
+app.post('/api/auth/register', (req, res) => {
+    console.log("Data received:", req.body);
+
+    res.json({
+        success: true,
+        message: "User registered successfully (dummy)"
+    });
 });
 
-db.connect((err) => {
-    if (err) {
-        console.error('Database connection failed:', err);
-        return;
-    }
-    console.log('Connected to MySQL database');
+
+app.post('/api/auth/login', (req, res) => {
+    res.json({
+        success: true,
+        message: "Login successful (dummy)"
+    });
 });
 
-// Make db available to routes
-app.set('db', db);
+// ❌ Routes हटाए गए (temporary)
 
-// Import routes
-const authRoutes = require('./routes/auth')(db);
-const menuRoutes = require('./routes/menu')(db);
-const cartRoutes = require('./routes/cart')(db);
-const orderRoutes = require('./routes/orders')(db);
-const adminRoutes = require('./routes/admin')(db);
-
-// Use routes
-app.use('/api/auth', authRoutes);
-app.use('/api/menu', menuRoutes);
-app.use('/api/cart', cartRoutes);
-app.use('/api/orders', orderRoutes);
-app.use('/api/admin', adminRoutes);
-
-// Serve HTML files
+// ✅ केवल एक root route रखो
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
+// बाकी pages
 app.get('/login', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'login.html'));
 });
@@ -79,6 +68,7 @@ app.get('/admin', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
 
+// Server start
 app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
 });

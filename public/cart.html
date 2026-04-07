@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - FoodExpress</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🍔 FoodExpress</a>
+            <div class="nav-links">
+                <a href="/menu">Menu</a>
+                <a href="/cart">Cart 🛒</a>
+                <a href="/orders">My Orders</a>
+                <div id="authLinks">
+                    <a href="/login">Login</a>
+                    <a href="/register">Register</a>
+                    <a href="#" id="logoutLink" style="display:none;">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-container">
+        <h1>Your Shopping Cart</h1>
+        <div id="cartItems">
+            <div class="loading">Loading cart...</div>
+        </div>
+        <div id="emptyCartMessage" style="display:none; text-align:center; padding:3rem;">
+            <h2>Your cart is empty</h2>
+            <p>Add some delicious items from our <a href="/menu">menu</a></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
